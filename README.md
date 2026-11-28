@@ -59,3 +59,7 @@ c00001_e01 | 2026-11-27T11:20:00Z | P01_self | self_log | Intl_Study_Work | Educ
 
 # narrative_stylometry.tsv (excerpt — key analytical columns)
 n00001_v01 | 2026-11-27T11:25:00Z | P01_self | c00001_e01 | self_log | Intl_Study_Work | Education_Science | en | Latin_Standard | Fragmented_Flow | The story was clear in mind, yet spoken words stalled mid-sentence.
+
+### License
+- **Documentation, Framework & `v1.4` Schema:** Licensed under **CC BY-NC 4.0** *(Attribution–NonCommercial; please credit **Fahim Ahmed / `fahim-ling`** when referencing or adapting)*.
+- **Raw Research Data & Private Logs:** **All Rights Reserved** *(strictly private; not published in this repository)*.

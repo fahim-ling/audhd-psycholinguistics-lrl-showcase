@@ -1,32 +1,51 @@
-# AuDHD Research Lab — `audhd-psycholinguistics-lrl` (Showcase)
+# AuDHD Psycholinguistics in Low-Resource Languages (LRLs): Cognitive Processing, Tonogenesis, and Multilingual Alignment in Sylheti (syl)
 
-> **Research Stage & Data Governance:** This repository serves as the public showcase for **AuDHD Research Lab** (`audhd-psycholinguistics-lrl`), an independent research module operating under the broader **SYLHEX Research** umbrella. Because early-stage work relies on single-subject (`n=1`) autoethnographic observations and personal/sensitive context that may carry privacy risks, **raw logs and full datasets are not published here** and remain in a separate private vault (`audhd-psycholinguistics-lrl-vault`). Public dataset releases or broader multi-source expansions are staged for later milestones once privacy and security criteria are met.
+**Repository Slug:** `audhd-psycholinguistics-lrl` (Showcase: `audhd-psycholinguistics-lrl-showcase`)  
+**Dataset Title:** `AuDHD Psycholinguistics & Low-Resource Multilingualism Corpus (syl-bn-en-ru)`
 
-**`audhd-psycholinguistics-lrl`** (**AuDHD Research Lab**) investigates the intersection of **Autism & ADHD (AuDHD)** neurodivergence, **psycholinguistics**, **stylometry**, and **low-resource languages (LRLs)**—initially centered on Sylheti (`syl`), Bangla (`bn`), English (`en`), and Russian (`ru`), with planned extensibility for additional LRLs and community/multi-source contributions under explicit provenance and privacy controls.
+> **Research Stage & Privacy Notice:** This repository is the public showcase for **`audhd-psycholinguistics-lrl`**. Raw observations, sensitive personal/contextual records, and full working datasets are not published here and remain strictly in separate private storage (`audhd-psycholinguistics-lrl-vault`). Public dataset releases or broader expansions are staged for later milestones once privacy and governance criteria are met.
 
----
-
-## 1. Relationship to `SYLHEX Research` & Data Boundaries
-
-- **Research Umbrella & Module:** Operates within the **SYLHEX Research** research umbrella as a dedicated module (**`AuDHD Research Lab`** / `audhd-psycholinguistics-lrl`).
-- **One-Way Read-Only Data Boundary:** May reference `SYLHEX Research` (`syl-bn-en-ru-de`) items via structured IDs (`lXXXXX_vXX` / `sXXXXX_vXX` or empty `\t\t`) while keeping canonical `SYLHEX` datasets, schemas, and quality scores untouched by exploratory cognitive logs.
-- **Repository Roles:**
-  - **Showcase (`audhd-psycholinguistics-lrl-showcase`):** Public scope, schema architecture, data boundaries, and research vision.
-  - **Private Vault (`audhd-psycholinguistics-lrl-vault`):** Restricted storage for working `.tsv` files, raw logs, and notes during staged development.
+This project investigates the intersection of **Autism & ADHD (AuDHD)** neurodivergence, **psycholinguistics**, **stylometry**, **tonogenesis / phonological perception**, and **low-resource languages (LRLs)**—anchored in **Sylheti (`syl`)** alongside **Bangla (`bn`)**, **English (`en`)**, and **Russian (`ru`)** (`multilingual` where mixed), with German (`de`) excluded at this stage to avoid conflating low L2/L3 proficiency with neurodivergent or physiological load.
 
 ---
 
-## 2. Core TSV Schema Design (v1.0, UTF-8, `\t\t` for Missing/Unknown)
+## 1. Architecture, Data Boundaries & Repository Roles
 
-- **`cognitive_events.tsv` (8 columns):** `Index`, `Sylhex_Ref_ID`, `Source_Type`, `Target_Language`, `Trigger_Stimulus`, `Observed_Behavior`, `Linguistic_Domain`, `Cognitive_Factor_Tag`
-- **`narrative_stylometry.tsv` (8 columns):** `Index`, `Sylhex_Ref_ID`, `Source_Type`, `Language`, `Text_Sample`, `Stylistic_Marker`, `Domain`, `Register`
+- **One-Way Read-Only Reference Boundary:** Entries may optionally reference external base multilingual corpus items via structured IDs (`lXXXXX_vXX` / `sXXXXX_vXX`) or leave the reference cell blank; external canonical datasets, schemas, and quality scores are never modified or polluted by exploratory logs from this project.
+- **Repository Separation:**
+  - **Public Showcase (`audhd-psycholinguistics-lrl-showcase`):** Public project scope, architectural boundaries, and `v1.3` TSV schema specification.
+  - **Private Vault (`audhd-psycholinguistics-lrl-vault`):** Restricted storage for working `.tsv` files, raw logs, and sensitive/contextual notes.
 
 ---
 
-## 3. Staged Roadmap, License & Contact (`fahim-ling`)
+## 2. Core TSV Schemas (`v1.3`, UTF-8, Tab-Delimited, Blank for Missing/Unknown)
 
-- **Phase 1 (Current):** Architecture, `SYLHEX Research` data boundaries, and TSV schema specification.
-- **Phase 2 (Staged / Scaling):** Gradual internal logging, human-in-the-loop validation, and expanded research capacity as hardware/tooling workflows scale.
-- **Phase 3 (Future):** Evaluation of public `audhd-psycholinguistics-lrl` release, anonymized/approved samples, and licensing updates once security and privacy guarantees are in place.
-- **License:** Restrictive initial license (`All Rights Reserved` or `CC BY-NC-ND 4.0` for showcase documentation; no raw personal data published), subject to revision at future milestones.
-- **Researcher & Contact:** Maintained by **Fahim Ahmed** (`fahim-ling`) — LinkedIn: [https://www.linkedin.com/in/fahim-ahmed-41124332b](https://www.linkedin.com/in/fahim-ahmed-41124332b) (please do not send unsolicited private/sensitive medical or personal records via public channels).
+### A. `data/cognitive_events.tsv` (9 Columns)
+1. `Index` (`cXXXXX_eXX`)
+2. `Sylhex_Ref_ID` (`lXXXXX_vXX` / `sXXXXX_vXX` / blank)
+3. `Source_Type` (`self_log`, `reddit`, `discord`, `other`)
+4. `Setting_Context` (`Intl_Study_Work`, `Intl_Daily_Social`, `Home_Family_Kin`, `Home_Community_Work_Edu`, `Remote_Digital`, `Other`)
+5. `Language_Code` (`syl`, `bn`, `en`, `ru`, `multilingual`)
+6. `Physio_Cognitive_State` (`Baseline`, `Fatigue_Flare`, `Illness_Flare`, `Post_Exertion_Crash`, `Hyperfocus_Window`)
+7. `Trigger_Stimulus` (concise context/stimulus or blank)
+8. `Observed_Behavior` (observed linguistic/behavioral outcome or blank)
+9. `Linguistic_Domain` (`Phonology`, `Morphology`, `Syntax`, `Lexicon`, `Pragmatics`, `Production`, `Comprehension`)
+
+### B. `data/narrative_stylometry.tsv` (8 Columns)
+1. `Index` (`nXXXXX_vXX`)
+2. `Sylhex_Ref_ID` (`lXXXXX_vXX` / `sXXXXX_vXX` / blank)
+3. `Source_Type` (`self_log`, `reddit`, `discord`, `other`)
+4. `Setting_Context` (`Intl_Study_Work`, `Intl_Daily_Social`, `Home_Family_Kin`, `Home_Community_Work_Edu`, `Remote_Digital`, `Other`)
+5. `Language` (`syl`, `bn`, `en`, `ru`)
+6. `Text_Sample` (text segment or blank)
+7. `Stylistic_Marker` (`Direct_Literal`, `Fragmented_Flow`, `Structured_Analytical`, `Code_Switched`, `Standard_Fluid`, `Other`)
+8. `Domain_Code` (controlled domain code)
+
+---
+
+## 3. Epistemic Boundaries, Roadmap & Maintainer (`fahim-ling`)
+
+- **Evidence Tiering:** Early-stage single-subject (`n=1`) observations support hypothesis generation, reflexive logging, and schema validation rather than broad statistical or clinical generalization.
+- **Append-Only Evolution:** Future expansion (e.g., Reddit, Discord, or additional LRLs) appends columns at the end and increments schema versions without breaking existing column indices.
+- **Staged Roadmap:** Phase 1 (Architecture & `v1.3` schema specification) → Phase 2 (Gradual private logging & validation) → Phase 3 (Evaluation of anonymized/approved public artifacts).
+- **Maintainer:** **Fahim Ahmed** (`fahim-ling`) — LinkedIn: [https://www.linkedin.com/in/fahim-ahmed-41124332b](https://www.linkedin.com/in/fahim-ahmed-41124332b) (do not send unsolicited private or sensitive records via public channels).

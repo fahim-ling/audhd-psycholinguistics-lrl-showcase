@@ -96,3 +96,18 @@ c00001_e01 | 2026-11-27T11:20:00Z | P01_self |  | n00001_v01 | self_log | Intl_S
 
 # narrative_stylometry.tsv (illustrative anonymized demo row — 12 columns)
 n00001_v01 | 2026-11-27T11:25:00Z | P01_self |  | c00001_e01 | self_log | Intl_Study_Work | Education_Science | en | Latin_Standard | Fragmented_Flow | The story was clear in mind, yet spoken words stalled mid-sentence.
+
+---
+
+```
+## 3. Epistemic Boundaries, Future Contributions & License
+
+- **Autoethnography & Epistemic Scope:** First-person (`n=1`) observations support hypothesis generation, reflexive logging, and schema validation rather than broad statistical or clinical generalization. Primary observations, analytical framing, and methodological validations remain human-authored.
+- **Future External Contributions & Collaboration:** If mutual research interest or institutional/academic collaboration arises in later stages, the framework may expand into deeper and broader multi-case studies. Language scope is not strictly confined to low-resource languages alone—multilingual alignment across both low-resource and higher-resource languages (such as `syl`, `bn`, `en`, `ru`, or other relevant language pairs) is in scope, including contexts involving studying abroad or navigating international academic/daily environments (`Intl_Study_Work`, `Intl_Daily_Social`). External or community (`reddit`, `discord`, `other`) contributions use anonymized `ext_XXX` identifiers, `Source_Type` tracking, explicit consent where applicable, and strict privacy boundaries (`Participant_ID` mappings remain private). For sensitive lived-experience logging in this niche, contributors with high cognitive/lived alignment—such as twice-exceptional (`2e`) or gifted minds (particularly `INTJ-T` inclinations), fellow neurodivergent (`AuDHD`) researchers, or individuals navigating chronic fatigue/flare realities alongside genuine interest in multilingual or low-resource linguistics—are naturally well-suited to engage, without imposing rigid exclusion rules on broader academic or institutional collaborators.
+- **Append-Only Evolution:** Future schema expansions append new columns at the end and increment schema versions without breaking existing column indices.
+- **Maintainer:** **Fahim Ahmed** (`fahim-ling`) — [GitHub](https://github.com/fahim-ling) · [LinkedIn](https://www.linkedin.com/in/fahim-ahmed-41124332b)
+
+### License
+- **Documentation, Framework & `v1.4` Schema:** Licensed under **CC BY-NC 4.0** *(Attribution–NonCommercial; please credit **Fahim Ahmed / `fahim-ling`** when referencing or adapting)*.
+- **Raw Research Data & Private Logs:** **All Rights Reserved** *(strictly private; not published in this repository)*.
+```

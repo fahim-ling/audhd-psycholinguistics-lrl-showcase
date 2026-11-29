@@ -2,32 +2,23 @@
 
 **Principal Investigator:** **Fahim Ahmed** (*Ahmed, Fahim* · [`fahim-ling`](https://github.com/fahim-ling))  
 **Project Slug:** `audhd-psycholinguistics-lrl` *(Public Research Showcase)*  
-**Current Schema Standard:** `v1.4`  
+**Current Schema Standard:** `v1.4` *(Canonical Specification in Core Repository `audhd-psycholinguistics-lrl`)*  
 **Status:** Long-Term Foundational Research Program *(Phase 1: Schema Validation & Longitudinal `n=1` Baseline)*
 
 > [!NOTE]
-> **Privacy, Scope & Research Horizon:** This repository is the **public showcase** for **`audhd-psycholinguistics-lrl`** led by **Fahim Ahmed (`fahim-ling`)**. It presents the research scope, methodological framework, high-level `v1.4` data architecture, and collaboration pathways. Raw personal observations, sensitive physiological/contextual notes, and full working datasets are kept strictly in private storage and are never published here.
+> **Privacy, Scope & Research Horizon:** This repository is the **public showcase** for **`audhd-psycholinguistics-lrl`** led by **Fahim Ahmed (`fahim-ling`)**. It presents the research scope, methodological framework, `v1.4` data architecture, serialization rules, and collaboration pathways. The canonical `v1.4` specification lives in the private core repository (`audhd-psycholinguistics-lrl`, Single Source of Truth), while raw personal observations, sensitive physiological/contextual logs, participant mappings, and full working datasets remain strictly private and are never published here.
 
 ---
 
-## 1. Why This Research Exists
+## 1. Scope, Language Profile & Repository Architecture
 
+### A. Core Research Focus
 Most psycholinguistic and NLP research centers on **neurotypical speakers** of **high-resource languages** (primarily English). Almost no empirical or computational work examines how an **AuDHD (Autism + ADHD)** brain processes, switches between, and produces language when anchored in a **tonal, low-resource language (LRL)** such as **Sylheti (`syl`)**.
 
-**`audhd-psycholinguistics-lrl`** bridges three underrepresented domains:
-- **Neurodivergent Cognition (AuDHD):** How attentional shifts (hyperfocus, executive freeze), sensory load, and physiological flares affect real-time language processing.
-- **Psycholinguistics & Stylometry:** How comprehension, spoken/written production, pragmatic framing, and stylistic flow diverge across cognitive states.
-- **Low-Resource Multilingualism & Tonogenesis:** How tonal phonology, script variation, and code-switching behave across Sylheti (`syl`), Bangla (`bn`), English (`en`), and Russian (`ru`).
-
----
-
-## 2. Methodological Rigor & Proficiency Control
-
-### A. Autoethnography & First-Person Cognitive Methodology
-This project adopts **Autoethnography** and **First-Person Cognitive Methodology** for its foundational phase—treating lived neurodivergent experience as structured, timestamped empirical data rather than anecdotal commentary. AI-assisted tooling is used strictly for structural organization, schema consistency, and literature synthesis, while all primary observations and analytical validations remain human-authored.
+**`audhd-psycholinguistics-lrl`** investigates the intersection of **Autism & ADHD (AuDHD)** neurodivergence, **psycholinguistics**, **stylometry**, and **low-resource languages (LRLs)**—anchored in Sylheti (`syl`), Bangla (`bn`), English (`en`), and Russian (`ru`). Using **Autoethnography** and **First-Person Cognitive Methodology**, it examines how neurodivergent cognitive and physiological states (e.g., hyperfocus, sensory overload, fatigue flares, post-exertion crashes, executive freeze) interact with multilingual processing, code-switching, and Sylheti tonogenesis.
 
 ### B. Multilingual Proficiency Baseline (CEFR) & Confounder Control
-To avoid mistaking low L2/L3 proficiency for neurodivergent or physiological load, analyses are anchored to an explicit baseline:
+To avoid mistaking low L2/L3 proficiency for neurodivergent or physiological load, analyses are anchored to an explicit proficiency baseline:
 
 | Language | ISO 639 | Baseline Proficiency (CEFR) | Analytical Role |
 | :--- | :--- | :--- | :--- |
@@ -36,30 +27,72 @@ To avoid mistaking low L2/L3 proficiency for neurodivergent or physiological loa
 | **English** | `en` | **Academic / Working (`B2`)** | International academic & digital medium |
 | **Russian** | `ru` | **Immersion-Context L3 (`B1`)** | Daily environment (2+ years residence) |
 
-**Within-Language Baseline Comparison:** Rather than comparing `ru` (`B1`) raw fluency directly against `syl` (`C1`), analyses compare **`Baseline` states within each language** against **`Fatigue_Flare`, `Illness_Flare`, or `Post_Exertion_Crash` states in that same language**. This isolates state-driven cognitive suppression (for example, intact mental recall paired with sudden spoken retrieval blocks) from static proficiency limits.
+**Within-Language Baseline Comparison:** Rather than comparing `ru` (`B1`) or `en` (`B2`) raw fluency directly against `syl`/`bn` (`C1`), analyses contrast **`Baseline` states within each language** against **`Fatigue_Flare`, `Illness_Flare`, or `Post_Exertion_Crash` states in that same language**. This isolates neurodivergent and physiological suppression (such as intact mental recall paired with sudden spoken retrieval blocks) from static L2/L3 proficiency limits.
+
+### C. Three-Repository Separation & `SYLHEX Research` Boundary
+To prevent **document drift**, the private core repository **`audhd-psycholinguistics-lrl`** serves as the sole **Single Source of Truth (SSOT)** for the `v1.4` schema specification:
+
+| Repository | Visibility | Role |
+| :--- | :--- | :--- |
+| **`audhd-psycholinguistics-lrl`** | Private *(Core SSOT)* | Canonical `v1.4` `.tsv` datasets, full schema specification, analytical findings, and confidential research logs |
+| **`audhd-psycholinguistics-lrl-vault`** | Private *(App Backup)* | Automated metadata and snapshot backups from `SYLHEX Research` (**AuDHD Research Lab**) |
+| **`audhd-psycholinguistics-lrl-showcase`** | Public *(Searchable)* | Public project overview, methodology, `v1.4` schema reference, sample demo rows, and collaboration guidelines |
+
+- **One-Way Read-Only Boundary with `SYLHEX Research`:** Records may reference canonical `SYLHEX Research` items via `Sylhex_Ref_ID` (`lXXXXX_vXX` / `sXXXXX_vXX`) or remain empty. Canonical `SYLHEX` datasets, schemas, and quality scores are never modified or polluted by exploratory logs. Tonogenesis and Romanization standards are inherited directly from `SYLHEX Research v3.8` (*Scientific Romanization & Tonogenesis Guide*).
 
 ---
 
-## 3. High-Level `v1.4` Data Architecture
+## 2. `v1.4` TSV Data Architecture & Serialization Rules
 
-The corpus is organized around two UTF-8, tab-delimited (`.tsv`) relational tables with append-only versioning and strict missing-value discipline (empty cells for unverified fields; no fabricated data):
+The corpus is organized around two UTF-8, tab-delimited (`.tsv`) relational tables with append-only versioning and strict missing-value discipline.
 
-| Table | Focus | Core Analytical Dimensions |
-| :--- | :--- | :--- |
-| **`cognitive_events.tsv`** | Event-level processing | Timestamp, anonymized `Participant_ID`, context, domain, `Language_Code` (singletons & code-switched pairs), `Physio_Cognitive_State` (`Primary;Secondary`), separated `Linguistic_Level` & `Processing_Modality`, trigger, and observed behavior |
-| **`narrative_stylometry.tsv`** | Text & stylistic shifts | Timestamp, anonymized `Participant_ID`, linked event ID, context, domain, `Language_Code`, `Script_Notation` (including Syloti Nagri, Bangla, Scientific Roman, Cyrillic, IPA), `Stylistic_Marker`, and text sample |
+### Serialization & Field Tiers
+- **Blank / Unverified Values:** Use an empty cell (`""` in JSON/TypeScript) for missing or unverified fields—never invent values.
+- **Single-Line TSV Safety:** Keep free-text cells (`Trigger_Stimulus`, `Observed_Behavior`, `Text_Sample`) single-line with internal tabs normalized to spaces so TSV column alignment never breaks.
+- **Multi-Value Ordering (`Primary;Secondary`):** When semicolon-separated (`;`) values co-occur, always place the primary state/level first (`Primary;Secondary`) so single-value queries can parse the first token cleanly.
+- **Field Tiers:** `Auto` = populated automatically by `SYLHEX AuDHD Lab`; `Required` = core analytical fields; `Optional` = leave empty if unavailable or during high-fatigue logging.
 
-- **External Corpus Linking:** Records may optionally carry read-only reference IDs (`lXXXXX_vXX` / `sXXXXX_vXX`) pointing to canonical parallel lexicon/sentence entries without modifying external datasets.
+### A. `data/cognitive_events.tsv` (14 Columns)
+
+| # | Column | Tier | Allowed Values / Format |
+| :--- | :--- | :--- | :--- |
+| 1 | `Index` | `Auto` | Primary key (`cXXXXX_eXX`) |
+| 2 | `Timestamp` | `Auto` | ISO-8601 (`YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DD`), or empty |
+| 3 | `Participant_ID` | `Auto` | Defaults to `P01_self` (`n=1`) or anonymized external ID (`ext_XXX`) |
+| 4 | `Sylhex_Ref_ID` | `Optional` | `lXXXXX_vXX` / `sXXXXX_vXX` (`;` separated if multiple), or empty |
+| 5 | `Linked_Narrative_ID` | `Optional` | Foreign key to `narrative_stylometry.tsv` (`nXXXXX_vXX`, `;` if multiple), or empty |
+| 6 | `Source_Type` | `Auto` | Defaults to `self_log` (`self_log`, `reddit`, `discord`, `other`) |
+| 7 | `Setting_Context` | `Required` | `Intl_Study_Work`, `Intl_Daily_Social`, `Home_Family_Kin`, `Home_Community_Work_Edu`, `Remote_Digital`, `Other` |
+| 8 | `Domain_Code` | `Optional` | `SYLHEX` 12 `OFFICIAL_DOMAINS`: `General`, `Daily_Life`, `Food_Hospitality`, `Nature_Environment`, `Travel_Geography`, `Culture_Folklore`, `Religion_Spirituality`, `Health_Medicine`, `Commerce_Economy`, `Education_Science`, `Governance_Law`, `Technology_Media`, or empty |
+| 9 | `Language_Code` | `Required` | `syl`, `bn`, `en`, `ru`, `syl+bn`, `syl+en`, `syl+ru`, `bn+en`, `bn+ru`, `en+ru`, `multilingual` |
+| 10 | `Physio_Cognitive_State` | `Required` | `Primary;Secondary` if co-occurring: `Baseline`, `Fatigue_Flare`, `Illness_Flare`, `Post_Exertion_Crash`, `Hyperfocus_Window`, `Sensory_Overload`, `Executive_Freeze` |
+| 11 | `Linguistic_Level` | `Required` | `Primary;Secondary` if co-occurring: `Phonology_Tone`, `Morphology`, `Syntax`, `Lexicon`, `Pragmatics`, `Orthography_Script`, `Multimodal` |
+| 12 | `Processing_Modality` | `Required` | `Comprehension`, `Production`, `Translation_Switching`, `Metalinguistic`, `Mixed` |
+| 13 | `Trigger_Stimulus` | `Optional` | Concise context/stimulus, or empty |
+| 14 | `Observed_Behavior` | `Optional` | Observed linguistic/behavioral outcome, or empty |
+
+### B. `data/narrative_stylometry.tsv` (12 Columns)
+
+| # | Column | Tier | Allowed Values / Format |
+| :--- | :--- | :--- | :--- |
+| 1 | `Index` | `Auto` | Primary key (`nXXXXX_vXX`) |
+| 2 | `Timestamp` | `Auto` | ISO-8601 (`YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DD`), or empty |
+| 3 | `Participant_ID` | `Auto` | Defaults to `P01_self` or `ext_XXX` |
+| 4 | `Sylhex_Ref_ID` | `Optional` | `lXXXXX_vXX` / `sXXXXX_vXX` (`;` separated if multiple), or empty |
+| 5 | `Linked_Event_ID` | `Optional` | Foreign key to `cognitive_events.tsv` (`cXXXXX_eXX`, `;` if multiple), or empty |
+| 6 | `Source_Type` | `Auto` | Defaults to `self_log` (`self_log`, `reddit`, `discord`, `other`) |
+| 7 | `Setting_Context` | `Required` | `Intl_Study_Work`, `Intl_Daily_Social`, `Home_Family_Kin`, `Home_Community_Work_Edu`, `Remote_Digital`, `Other` |
+| 8 | `Domain_Code` | `Optional` | `SYLHEX` 12 `OFFICIAL_DOMAINS` (same closed set as Table A), or empty |
+| 9 | `Language_Code` | `Required` | `syl`, `bn`, `en`, `ru`, `syl+bn`, `syl+en`, `syl+ru`, `bn+en`, `bn+ru`, `en+ru`, `multilingual` |
+| 10 | `Script_Notation` | `Optional` | `Syloti_Nagri`, `Bangla_Script`, `Scientific_Roman`, `Latin_Standard`, `Cyrillic`, `IPA`, `Mixed_Script`, or empty |
+| 11 | `Stylistic_Marker` | `Required` | `Direct_Literal`, `Fragmented_Flow`, `Structured_Analytical`, `Code_Switched`, `Standard_Fluid`, `Other` |
+| 12 | `Text_Sample` | `Optional` | Text segment, or empty |
 
 ### Illustrative Anonymized Demo Rows (`v1.4` Structure)
 
 ```text
-# cognitive_events.tsv (excerpt — key analytical columns)
-c00001_e01 | 2026-11-27T11:20:00Z | P01_self | self_log | Intl_Study_Work | Education_Science | en | Fatigue_Flare;Executive_Freeze | Lexicon | Production | Oral recall under time pressure | Plot clear mentally; sudden spoken retrieval block
+# cognitive_events.tsv (illustrative anonymized demo row — 14 columns)
+c00001_e01 | 2026-11-27T11:20:00Z | P01_self |  | n00001_v01 | self_log | Intl_Study_Work | Education_Science | en | Fatigue_Flare;Executive_Freeze | Lexicon | Production | Oral recall under time pressure | Plot clear mentally; sudden spoken retrieval block
 
-# narrative_stylometry.tsv (excerpt — key analytical columns)
-n00001_v01 | 2026-11-27T11:25:00Z | P01_self | c00001_e01 | self_log | Intl_Study_Work | Education_Science | en | Latin_Standard | Fragmented_Flow | The story was clear in mind, yet spoken words stalled mid-sentence.
-
-### License
-- **Documentation, Framework & `v1.4` Schema:** Licensed under **CC BY-NC 4.0** *(Attribution–NonCommercial; please credit **Fahim Ahmed / `fahim-ling`** when referencing or adapting)*.
-- **Raw Research Data & Private Logs:** **All Rights Reserved** *(strictly private; not published in this repository)*.
+# narrative_stylometry.tsv (illustrative anonymized demo row — 12 columns)
+n00001_v01 | 2026-11-27T11:25:00Z | P01_self |  | c00001_e01 | self_log | Intl_Study_Work | Education_Science | en | Latin_Standard | Fragmented_Flow | The story was clear in mind, yet spoken words stalled mid-sentence.

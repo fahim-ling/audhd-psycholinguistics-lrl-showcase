@@ -96,10 +96,10 @@ c00001_e01 | 2026-11-27T11:20:00Z | P01_self |  | n00001_v01 | self_log | Intl_S
 
 # narrative_stylometry.tsv (illustrative anonymized demo row — 12 columns)
 n00001_v01 | 2026-11-27T11:25:00Z | P01_self |  | c00001_e01 | self_log | Intl_Study_Work | Education_Science | en | Latin_Standard | Fragmented_Flow | The story was clear in mind, yet spoken words stalled mid-sentence.
+```
 
 ---
 
-```
 ## 3. Epistemic Boundaries, Future Contributions & License
 
 - **Autoethnography & Epistemic Scope:** First-person (`n=1`) observations support hypothesis generation, reflexive logging, and schema validation rather than broad statistical or clinical generalization. Primary observations, analytical framing, and methodological validations remain human-authored.
@@ -110,4 +110,3 @@ n00001_v01 | 2026-11-27T11:25:00Z | P01_self |  | c00001_e01 | self_log | Intl_S
 ### License
 - **Documentation, Framework & `v1.4` Schema:** Licensed under **CC BY-NC 4.0** *(Attribution–NonCommercial; please credit **Fahim Ahmed / `fahim-ling`** when referencing or adapting)*.
 - **Raw Research Data & Private Logs:** **All Rights Reserved** *(strictly private; not published in this repository)*.
-```
